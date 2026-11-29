@@ -217,6 +217,9 @@
          ═══════════════════════════════════════════════════════════ -->
     <button class="nav-item" title="Auditor de Locação" onclick="openModule('Auditor%20de%20Loca%C3%A7%C3%A3o.html', this)">🏠</button>
     <button class="nav-item" title="Auditor de Compra e Venda" onclick="openModule('Auditor%20de%20Compra%20%26%20Venda.html', this)">🏡</button>
+    <button class="nav-item" title="Comparador de Textos" onclick="openModule('Comparador%20de%20Textos.html', this)">🔰</button>
+    <button class="nav-item" title="Simulador Financiamento & Aluguel" onclick="openModule('Simulador%20Financiamento%20%26%20Aluguel.html', this)">🏘️</button>
+
 
     <div style="margin-top: auto;">
         <button class="nav-item special-btn" title="Configurações" aria-label="Configurações" onclick="abrirConfig()">⚙️</button>
@@ -242,6 +245,18 @@
                 <h3>Auditor de Compra e Venda</h3>
                 <p>Analisa contratos de compra e venda de imóvel ou veículo contra o Código Civil.</p>
                 <small>14 regras · Arts. 104, 125, 412, 417, 441, 447, 481, 500</small>
+            </div>
+            <div class="module-card" onclick="openModuleByName('simulador-financiamento-aluguel')">
+                <span class="module-icon">🏠</span>
+                <h3>Simulador Financiamento & Aluguel</h3>
+                <p>Compara o custo de financiar um imóvel com o de alugar.</p>
+                <small>Financiamento · Aluguel · Comparação de custo total</small>
+            </div>
+            <div class="module-card" onclick="openModuleByName('comparador-textos')">
+                <span class="module-icon">🔍</span>
+                <h3>Comparador de Textos</h3>
+                <p>Compara dois textos lado a lado e destaca as diferenças entre eles.</p>
+                <small>Diff · Comparação lado a lado · Destaque de alterações</small>
             </div>
         </div>
 
@@ -329,8 +344,10 @@
      * ═══════════════════════════════════════════════════════════════ */
     // Mapa central: ajuste aqui se renomear os arquivos
     const MODULES = {
-        'locacao':      { url: 'Auditor%20de%20Loca%C3%A7%C3%A3o.html',         idx: 0 },
-        'compra-venda': { url: 'Auditor%20de%20Compra%20%26%20Venda.html',      idx: 1 }
+         'locacao':                    { url: 'Auditor%20de%20Loca%C3%A7%C3%A3o.html',      idx: 0 },
+    'compra-venda':               { url: 'Auditor%20de%20Compra%20%26%20Venda.html',   idx: 1 },
+    'comparador-textos':          { url: 'Comparador%20de%20Textos.html',              idx: 2 },
+    'simulador-financiamento-aluguel': { url: 'Simulador%20Financiamento%20%26%20Aluguel.html', idx: 3 }
     };
 
     function openModule(url, btn) {
@@ -346,7 +363,7 @@
     function openModuleByName(tipo) {
         const info = MODULES[tipo];
         if (!info) return;
-        const btn = document.querySelectorAll('.nav-item:not(.special-btn)')[info.idx];
+        const btn = document.querySelector(`.nav-item[onclick*="${info.url}"]`);
         openModule(info.url, btn);
     }
 
